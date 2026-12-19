@@ -1,6 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import type { RootState } from "../store";
-import { api, imageUrl, list } from "../../api/client";
 
 /**
  * Mock dataset that mimics server results
@@ -24,17 +23,15 @@ const generateProducts = (n = 16): ProductItem[] =>
 
 const initialProducts = generateProducts(24);
 
-/** Dashboard product cards: a few recent products from Product/list. */
-export const fetchProducts = createAsyncThunk("data/fetchProducts", async () => {
-  const rows = await list<any>(api.get("Product/list", { limit: 8, offset: 1 }));
-  return rows.map((r) => ({
-    id: String(r.id),
-    title: r.product_name ?? "",
-    tags: [r.protein_grm ? `${r.protein_grm} g protein / 100 g` : "", r.cal_grm ? `${r.cal_grm} kcal` : ""].filter(Boolean),
-    price: 0,
-    img: imageUrl(r.productImage || r.image_path) || undefined,
-  })) as ProductItem[];
-});
+export const fetchProducts = createAsyncThunk(
+  "data/fetchProducts",
+  async () => {
+    // placeholder for API call
+    return new Promise<ProductItem[]>((resolve) => {
+      setTimeout(() => resolve(initialProducts), 350);
+    });
+  }
+);
 
 type DataState = {
   products: ProductItem[];
@@ -42,7 +39,7 @@ type DataState = {
 };
 
 const initialState: DataState = {
-  products: [],
+  products: initialProducts,
   loading: false,
 };
 

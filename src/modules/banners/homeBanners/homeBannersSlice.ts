@@ -185,7 +185,6 @@
 
 // src/modules/banners/homeBanners/homeBannersSlice.ts
 import { createSlice, PayloadAction, createAsyncThunk } from "@reduxjs/toolkit";
-import * as Loaders from "../../../api/loaders";
 
 export interface HomeBanner {
   id: string;
@@ -289,9 +288,13 @@ const initialState: HomeBannersState = {
 };
 
 // Async thunk for fetching banners
-initialState.banners = [] as any; // filled from the API
-
-export const fetchHomeBanners = createAsyncThunk("homeBanners/fetchHomeBanners", async () => (await Loaders.loadHomeBanners()) as HomeBanner[]);
+export const fetchHomeBanners = createAsyncThunk(
+  "homeBanners/fetchHomeBanners",
+  async () => {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    return initialState.banners;
+  }
+);
 
 const homeBannersSlice = createSlice({
   name: "homeBanners",

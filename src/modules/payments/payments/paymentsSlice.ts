@@ -87,7 +87,6 @@
 
 // src/modules/payments/paymentsSlice.ts
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import * as Loaders from "../../../api/loaders";
 
 export interface PaymentRow {
   id: number;
@@ -225,9 +224,13 @@ const initialState: PaymentState = {
 };
 
 // Async thunk for fetching payments
-initialState.list = [] as any; // filled from the API
-
-export const fetchPayments = createAsyncThunk("payments/fetchPayments", async () => (await Loaders.loadPaymentsOverview()) as any);
+export const fetchPayments = createAsyncThunk(
+  "payments/fetchPayments",
+  async () => {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    return initialState.list;
+  }
+);
 
 const paymentsSlice = createSlice({
   name: "payments",

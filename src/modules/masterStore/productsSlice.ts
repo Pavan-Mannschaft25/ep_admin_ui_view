@@ -1,6 +1,5 @@
 // src/modules/masterStore/productsSlice.ts
 import { createSlice, PayloadAction, createAsyncThunk } from "@reduxjs/toolkit";
-import { loadMasterStoreProducts } from "../../api/loaders";
 
 export interface ProductPricing {
   id: string;
@@ -325,8 +324,13 @@ const generateProducts = (): Product[] => {
 // ASYNC THUNKS
 // ----------------------
 
-/** Products priced in the master store (Product/storeProductList), with their price rows. */
-export const fetchProducts = createAsyncThunk("masterProducts/fetchFromApi", async () => (await loadMasterStoreProducts()) as Product[]);
+export const fetchProducts = createAsyncThunk(
+  "products/fetchProducts",
+  async () => {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    return generateProducts();
+  }
+);
 
 // ----------------------
 // INITIAL STATE

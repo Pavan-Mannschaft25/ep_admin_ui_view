@@ -188,7 +188,6 @@
 
 // src/modules/stores/storeSlice.ts
 import { createSlice, PayloadAction, createAsyncThunk } from "@reduxjs/toolkit";
-import * as Loaders from "../../api/loaders";
 
 export interface Store {
   id: string;
@@ -356,9 +355,10 @@ const initialState: StoreState = {
 };
 
 // Async thunk for fetching stores
-initialState.stores = [] as any; // filled from the API
-
-export const fetchStores = createAsyncThunk("stores/fetchStoresFromApi", async () => (await Loaders.loadStores()) as Store[]);
+export const fetchStores = createAsyncThunk("stores/fetchStores", async () => {
+  await new Promise((resolve) => setTimeout(resolve, 500));
+  return initialState.stores;
+});
 
 const storeSlice = createSlice({
   name: "stores",

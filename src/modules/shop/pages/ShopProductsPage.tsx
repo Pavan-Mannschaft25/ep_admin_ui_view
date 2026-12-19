@@ -2352,7 +2352,6 @@
 
 // src/modules/shop/pages/ShopProductsPage.tsx
 import React, { useState, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { RootState, AppDispatch } from "../../../store";
 import ImageUpload from "../../../components/common/ImageUpload";
@@ -2475,10 +2474,9 @@ const ShopProductsPage: React.FC = () => {
     }
   };
 
-  // Add / edit open the product editor (details + nutrition intelligence + live grade).
-  const navigate = useNavigate();
   const openModal = (product?: ShopProduct) => {
-    navigate(product ? `/shop/products/${product.id}/edit` : "/shop/products/new");
+    setEditProduct(product);
+    setModalOpen(true);
   };
 
   const closeDeleteModal = () => {
@@ -2635,9 +2633,9 @@ const ShopProductsPage: React.FC = () => {
           <div className="bg-white rounded-xl shadow-md p-6 border-l-4 border-red-500 transform transition-all duration-200 hover:shadow-lg hover:-translate-y-1">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-gray-500 text-sm font-medium">Inactive</p>
+                <p className="text-gray-500 text-sm font-medium">Low Stock</p>
                 <p className="text-3xl font-bold text-gray-800 mt-1">
-                  {products.filter((p) => p.status === "Inactive").length}
+                  {products.filter((p) => p.stock < 10).length}
                 </p>
               </div>
               <div className="bg-red-100 p-3 rounded-full">

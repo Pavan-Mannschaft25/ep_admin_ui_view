@@ -239,8 +239,7 @@
 //   );
 // }
 
-import React, { useEffect, useRef, useState } from "react";
-import { api, list } from "../api/client";
+import React, { useEffect, useRef } from "react";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { fetchProducts, selectData } from "../store/slices/dataSlice";
 import { selectUi } from "../store/slices/uiSlice";
@@ -261,7 +260,6 @@ import {
   DoughnutController,
   Tooltip,
   Legend,
-  Filler,
 } from "chart.js";
 import TopSelling from "../components/ui/TopSelling";
 import FranchisePerformance from "../components/ui/FranchisePerformance";
@@ -274,7 +272,6 @@ import KPI from "../components/ui/KPI";
 
 // Register controllers
 Chart.register(
-  Filler, // the revenue line chart uses fill: true
   LineController,
   LineElement,
   PointElement,
@@ -305,19 +302,6 @@ export default function DashboardPage() {
     dispatch(fetchProducts());
   }, [dispatch]);
 
-  // Order value per day for the last 7 days that had orders (Payments/adminPaymentList).
-  const [revenue, setRevenue] = useState<{ labels: string[]; values: number[] }>({ labels: [], values: [] });
-  useEffect(() => {
-    list<any>(api.get("Payments/adminPaymentList"))
-      .then((rows) => {
-        const byDay = new Map<string, number>();
-        for (const r of rows) byDay.set(r.duration, (byDay.get(r.duration) ?? 0) + (Number(r.orderPayment) || 0));
-        const days = [...byDay.entries()].sort((a, b) => Date.parse(a[0]) - Date.parse(b[0])).slice(-7);
-        setRevenue({ labels: days.map(([d]) => d.replace(/ \d{4}$/, "")), values: days.map(([, v]) => Math.round(v)) });
-      })
-      .catch(() => undefined);
-  }, []);
-
   // Module Quick Access Data
   const filteredProducts = products.filter((p) =>
     ui.searchQuery
@@ -336,11 +320,11 @@ export default function DashboardPage() {
       revenueChartInstance.current = new Chart(revenueChartRef.current, {
         type: "line",
         data: {
-          labels: revenue.labels,
+          labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
           datasets: [
             {
               label: "Revenue",
-              data: revenue.values,
+              data: [120, 140, 180, 90, 160, 200, 240],
               borderWidth: 3,
               borderColor: "#4F46E5",
               backgroundColor: "rgba(79, 70, 229, 0.1)",
@@ -369,7 +353,7 @@ export default function DashboardPage() {
               displayColors: false,
               callbacks: {
                 label: function (context) {
-                  return `Order value: ₹${Number(context.raw).toLocaleString("en-IN")}`;
+                  return `Revenue: $${context.raw}k`;
                 },
               },
             },
@@ -382,7 +366,7 @@ export default function DashboardPage() {
               },
               ticks: {
                 callback: function (value) {
-                  return "₹" + Number(value).toLocaleString("en-IN");
+                  return "$" + value + "k";
                 },
               },
             },
@@ -448,7 +432,7 @@ export default function DashboardPage() {
       if (revenueChartInstance.current) revenueChartInstance.current.destroy();
       if (moduleChartInstance.current) moduleChartInstance.current.destroy();
     };
-  }, [revenue]);
+  }, []);
 
   return (
     <div className="bg-gray-50 min-h-screen">
@@ -495,14 +479,31 @@ export default function DashboardPage() {
           <RecentOrders />
         </div>
 
-        {/* Top Selling, Active Users Today, Pending Approvals and System Health
-            are hidden: the API has no data for them yet (they showed sample numbers). */}
+        {/* Top Selling Products */}
+        <div className="mb-8">
+          <TopSelling />
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-1 gap-6 mb-8">
           {/* Franchise Performance */}
           <div className="bg-white rounded-xl shadow-sm p-6">
             <FranchisePerformance />
           </div>
+
+          {/* Active Users Today */}
+          <div className="bg-white rounded-xl shadow-sm p-6">
+            <ActiveUsersToday />
+          </div>
+        </div>
+
+        {/* Pending Approvals */}
+        <div className="mb-8">
+          <PendingApprovals />
+        </div>
+
+        {/* System Health */}
+        <div className="mb-8">
+          <SystemHealth />
         </div>
 
         {/* Main Content Grid */}
@@ -526,7 +527,7 @@ export default function DashboardPage() {
                   >
                     <div className="relative">
                       <img
-                        src={product.img || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='140'><rect width='240' height='140' fill='%23f3f4f6'/></svg>"}
+                        src={product.img}
                         alt={product.title}
                         className="w-full h-48 object-cover"
                       />
@@ -556,7 +557,7 @@ export default function DashboardPage() {
                       </p>
                       <div className="flex justify-between items-center mb-4">
                         <span className="font-bold text-lg text-blue-600">
-                          {product.price ? formatCurrency(product.price) : ""}
+                          {formatCurrency(product.price)}
                         </span>
                         <div className="flex items-center text-yellow-500">
                           <svg

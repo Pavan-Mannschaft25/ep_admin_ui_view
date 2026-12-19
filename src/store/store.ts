@@ -1,5 +1,4 @@
 import { configureStore } from "@reduxjs/toolkit";
-import { syncMiddleware } from "../api/sync";
 // Shop Reducers
 import shopReducer from "../modules/shop/shopSlice";
 import storeReducer from "../modules/stores/storeSlice";
@@ -170,8 +169,6 @@ export const store = configureStore({
     auth: authReducer,
     data: dataReducer,
   },
-  // Thunk arguments may carry File objects (image uploads), which are not serializable.
-  middleware: (getDefault) => getDefault({ serializableCheck: false }).prepend(syncMiddleware.middleware),
   devTools: true,
 });
 

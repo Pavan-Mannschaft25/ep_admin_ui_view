@@ -614,7 +614,6 @@ import { NavLink, useLocation } from "react-router-dom";
 import { navItems, NavItem } from "../../data/navItems";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { selectUi, setSidebarCollapsed } from "../../store/slices/uiSlice";
-import { selectAuth } from "../../store/slices/authSlice";
 
 import * as FiIcons from "react-icons/fi";
 import * as FaIcons from "react-icons/fa";
@@ -722,14 +721,6 @@ const ChildMenu: React.FC<ChildMenuProps> = ({ parent, collapsed }) => {
 const Sidebar: React.FC = () => {
   const dispatch = useAppDispatch();
   const { sidebarCollapsed } = useAppSelector(selectUi);
-  const { profile } = useAppSelector(selectAuth);
-  const initials = (profile?.name || "?")
-    .split(" ")
-    .filter(Boolean)
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
   const location = useLocation();
 
   const width = sidebarCollapsed ? "w-[62px]" : "w-[230px]";
@@ -856,17 +847,17 @@ const Sidebar: React.FC = () => {
         <div className="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 transition-colors duration-200">
           <div className="relative">
             <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-white font-semibold">
-              {initials}
+              KR
             </div>
             <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-400 rounded-full border-2 border-green-700"></div>
           </div>
           {!sidebarCollapsed && (
             <div className="flex-1 min-w-0">
               <div className="text-sm font-medium text-white truncate">
-                {profile?.name}
+                Kalyan
               </div>
               <div className="text-xs opacity-70 truncate">
-                {profile?.email || profile?.phone}
+                kalyan@example.com
               </div>
             </div>
           )}

@@ -37,17 +37,13 @@
 
 import React from "react";
 import { useAppDispatch } from "../../../../store/hooks";
-import { toast } from "react-toastify";
-import { removeSubCategory } from "../subCategoriesSlice";
+import { deleteSubCategory } from "../subCategoriesSlice";
 
 export default function DeleteSubCategoryModal({ open, onClose, id }: any) {
   const dispatch = useAppDispatch();
 
   const handleDelete = () => {
-    dispatch(removeSubCategory(id))
-      .unwrap()
-      .then(() => toast.success("Sub category deleted"))
-      .catch((e) => toast.error(e.message || "Could not delete"));
+    dispatch(deleteSubCategory(id));
     onClose();
   };
 

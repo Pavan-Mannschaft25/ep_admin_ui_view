@@ -1,6 +1,5 @@
 // src/modules/settlements/foSettlements/foSettlementsSlice.ts
 import { createSlice, PayloadAction, createAsyncThunk } from "@reduxjs/toolkit";
-import * as Loaders from "../../../api/loaders";
 
 export interface FOSettlement {
   id: string;
@@ -95,9 +94,13 @@ const initialState: FOSettlementsState = {
 };
 
 // Async thunk for fetching FO settlements
-initialState.settlements = [] as any; // filled from the API
-
-export const fetchFOSettlements = createAsyncThunk("foSettlements/fetchFOSettlements", async () => (await Loaders.loadFoSettlements()) as any);
+export const fetchFOSettlements = createAsyncThunk(
+  "foSettlements/fetchFOSettlements",
+  async () => {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    return generateFOSettlements();
+  }
+);
 
 const foSettlementsSlice = createSlice({
   name: "foSettlements",

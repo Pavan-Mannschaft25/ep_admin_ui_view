@@ -1,6 +1,5 @@
 // src/modules/settlements/storeSettlements/storeSettlementsSlice.ts
 import { createSlice, PayloadAction, createAsyncThunk } from "@reduxjs/toolkit";
-import * as Loaders from "../../../api/loaders";
 
 export interface StoreSettlement {
   id: string;
@@ -98,9 +97,13 @@ const initialState: StoreSettlementsState = {
 };
 
 // Async thunk for fetching store settlements
-initialState.settlements = [] as any; // filled from the API
-
-export const fetchStoreSettlements = createAsyncThunk("storeSettlements/fetchStoreSettlements", async () => (await Loaders.loadStoreSettlements()) as any);
+export const fetchStoreSettlements = createAsyncThunk(
+  "storeSettlements/fetchStoreSettlements",
+  async () => {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    return generateStoreSettlements();
+  }
+);
 
 const storeSettlementsSlice = createSlice({
   name: "storeSettlements",

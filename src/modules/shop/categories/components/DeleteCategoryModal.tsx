@@ -1,8 +1,7 @@
 // src/modules/categories/components/DeleteCategoryModal.tsx
 import React from "react";
 import { useAppDispatch, useAppSelector } from "../../../../store/hooks";
-import { toast } from "react-toastify";
-import { removeCategory } from "../categorySlice";
+import { deleteCategory } from "../categorySlice";
 
 const DeleteCategoryModal = ({ open, onClose }) => {
   const cat = useAppSelector((s) => s.categories.selectedCategory);
@@ -11,10 +10,7 @@ const DeleteCategoryModal = ({ open, onClose }) => {
   if (!open || !cat) return null;
 
   const remove = () => {
-    dispatch(removeCategory(cat.id))
-      .unwrap()
-      .then(() => toast.success("Category deleted"))
-      .catch((e) => toast.error(e.message || "Could not delete"));
+    dispatch(deleteCategory(cat.id));
     onClose();
   };
 

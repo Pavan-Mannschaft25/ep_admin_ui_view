@@ -17,7 +17,6 @@ const CMSPage = lazy(() => import("../pages/CMSPage"));
 // const PaymentsPage = lazy(() => import("../pages/PaymentsPage"));
 const ReportsPage = lazy(() => import("../pages/ReportsPage"));
 const ProfilePage = lazy(() => import("../pages/ProfilePage"));
-const NotBuiltPage = lazy(() => import("../pages/NotBuiltPage"));
 
 //Not Found Page
 const NotFoundPage = lazy(() => import("../components/common/NotFound"));
@@ -194,19 +193,6 @@ const StoresPage = lazy(
 
 //Diet
 // import NutritionistsPage from "./modules/diet/nutritionists/pages/NutritionistsPage";
-// Nutrition intelligence and subscriptions (staff APIs, token sign-in)
-import StaffGate from "../components/common/StaffGate";
-const ProductEditorPage = lazy(() => import("../modules/shop/pages/ProductEditorPage"));
-const NutritionOverviewPage = lazy(() => import("../modules/nutrition/pages/NutritionOverviewPage"));
-const NutritionWorklistPage = lazy(() => import("../modules/nutrition/pages/NutritionWorklistPage"));
-const NutritionReviewsPage = lazy(() => import("../modules/nutrition/pages/NutritionReviewsPage"));
-const ProductNutritionPage = lazy(() => import("../modules/nutrition/pages/ProductNutritionPage"));
-const RecipesPage = lazy(() => import("../modules/nutrition/pages/RecipesPage"));
-const ScoringRulesPage = lazy(() => import("../modules/nutrition/pages/ScoringRulesPage"));
-const SubscriptionDeliveriesPage = lazy(() => import("../modules/subscriptions/pages/SubscriptionDeliveriesPage"));
-const SubscriptionHolidaysPage = lazy(() => import("../modules/subscriptions/pages/SubscriptionHolidaysPage"));
-const SubscriptionTimeSlotsPage = lazy(() => import("../modules/subscriptions/pages/SubscriptionTimeSlotsPage"));
-
 const NutritionistsPage = lazy(
   () => import("../modules/diet/nutritionists/pages/NutritionistListPage")
 );
@@ -287,8 +273,6 @@ export default function AppRoutes() {
         {/* Shop Module Routes */}
         <Route path="/shop" element={<ShopModulePage />} />
         <Route path="/shop/products" element={<ShopProductsPage />} />
-        <Route path="/shop/products/new" element={<StaffGate><ProductEditorPage /></StaffGate>} />
-        <Route path="/shop/products/:id/edit" element={<StaffGate><ProductEditorPage /></StaffGate>} />
         <Route path="/shop/categories" element={<ShopCategoryPage />} />
         <Route
           path="/shop/sub-categories"
@@ -417,17 +401,6 @@ export default function AppRoutes() {
           element={<FranchiseLocationsPage />}
         />
         <Route path="/franchise-locations/stores" element={<StoresPage />} />
-        <Route path="/nutrition" element={<Navigate to="/nutrition/overview" replace />} />
-        <Route path="/nutrition/overview" element={<StaffGate><NutritionOverviewPage /></StaffGate>} />
-        <Route path="/nutrition/worklist" element={<StaffGate><NutritionWorklistPage /></StaffGate>} />
-        <Route path="/nutrition/reviews" element={<StaffGate><NutritionReviewsPage /></StaffGate>} />
-        <Route path="/nutrition/products/:id" element={<StaffGate><ProductNutritionPage /></StaffGate>} />
-        <Route path="/nutrition/recipes" element={<StaffGate><RecipesPage /></StaffGate>} />
-        <Route path="/nutrition/rules" element={<StaffGate><ScoringRulesPage /></StaffGate>} />
-        <Route path="/subscriptions" element={<Navigate to="/subscriptions/deliveries" replace />} />
-        <Route path="/subscriptions/deliveries" element={<StaffGate><SubscriptionDeliveriesPage /></StaffGate>} />
-        <Route path="/subscriptions/holidays" element={<StaffGate><SubscriptionHolidaysPage /></StaffGate>} />
-        <Route path="/subscriptions/time-slots" element={<StaffGate><SubscriptionTimeSlotsPage /></StaffGate>} />
         <Route path="/diet/nutritionists" element={<NutritionistsPage />} />
         {/*Fitness Module Route */}
         <Route path="/fitpass" element={<FitPassPage />} />
@@ -464,31 +437,15 @@ export default function AppRoutes() {
         <Route path="/fitness-master" element={<FitnessMasterPage />} />
 
         {/* <Route path="/master-store" element={<MasterStorePage />} /> */}
-        {/* Group paths whose pages were empty template stubs: open the first real screen. */}
-        <Route path="/store-management" element={<Navigate to="/stores" replace />} />
-        <Route path="/franchise" element={<Navigate to="/franchise/franchise-list" replace />} />
-        <Route path="/diet" element={<Navigate to="/diet/nutritionists" replace />} />
-        <Route path="/fitness" element={<Navigate to="/fitpass" replace />} />
-        <Route path="/recipes" element={<NotBuiltPage />} />
-        <Route path="/cms" element={<Navigate to="/shop/categories" replace />} />
-        {/* Sidebar sections with no screen or API yet. */}
-        <Route path="/diet/diet-plans" element={<NotBuiltPage />} />
-        <Route path="/diet/family-profiles" element={<NotBuiltPage />} />
-        <Route path="/diet/labs" element={<NotBuiltPage />} />
-        <Route path="/diet/lab-reports" element={<NotBuiltPage />} />
-        <Route path="/recipe-list" element={<NotBuiltPage />} />
-        <Route path="/recipe-categories" element={<NotBuiltPage />} />
-        <Route path="/recipe-hotels-list" element={<NotBuiltPage />} />
-        <Route path="/recipe-orders" element={<NotBuiltPage />} />
-        <Route path="/recipe-payments" element={<NotBuiltPage />} />
-        <Route path="/recipe-settlements" element={<NotBuiltPage />} />
-        <Route path="/creator-payouts" element={<NotBuiltPage />} />
-        <Route path="/sales-reports" element={<NotBuiltPage />} />
-        <Route path="/analytics" element={<NotBuiltPage />} />
-        <Route path="/performance" element={<NotBuiltPage />} />
+        <Route path="/store-management" element={<StoreManagementPage />} />
+        <Route path="/franchise" element={<FranchisePage />} />
+        <Route path="/diet" element={<DietModulePage />} />
+        <Route path="/fitness" element={<FitnessModulePage />} />
+        <Route path="/recipes" element={<RecipesModulePage />} />
+        <Route path="/cms" element={<CMSPage />} />
         <Route path="/users" element={<UsersPage />} />
         <Route path="/payments" element={<PaymentsPage />} />
-        <Route path="/reports" element={<NotBuiltPage />} />
+        <Route path="/reports" element={<ReportsPage />} />
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="*" element={<NotFoundPage />} />

@@ -1,6 +1,5 @@
 // src/modules/payments/franchise/franchisePaymentsSlice.ts
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import * as Loaders from "../../../api/loaders";
 
 export interface FranchisePayment {
   sno: number;
@@ -144,9 +143,13 @@ const initialState: FranchisePaymentsState = {
 };
 
 // Async thunk for fetching franchise payments
-initialState.list = [] as any; // filled from the API
-
-export const fetchFranchisePayments = createAsyncThunk("franchisePayments/fetchFranchisePayments", async () => (await Loaders.loadFranchisePayments()) as any);
+export const fetchFranchisePayments = createAsyncThunk(
+  "franchisePayments/fetchFranchisePayments",
+  async () => {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    return initialState.list;
+  }
+);
 
 const franchisePaymentsSlice = createSlice({
   name: "franchisePayments",

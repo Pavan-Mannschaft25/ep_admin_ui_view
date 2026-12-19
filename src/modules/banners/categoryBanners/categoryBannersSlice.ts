@@ -1,6 +1,5 @@
 // src/modules/banners/categoryBanners/categoryBannersSlice.ts
 import { createSlice, PayloadAction, createAsyncThunk } from "@reduxjs/toolkit";
-import * as Loaders from "../../../api/loaders";
 
 export interface CategoryBanner {
   id: string;
@@ -127,9 +126,13 @@ const initialState: CategoryBannersState = {
 };
 
 // Async thunk for fetching category banners
-initialState.banners = [] as any; // filled from the API
-
-export const fetchCategoryBanners = createAsyncThunk("categoryBanners/fetchCategoryBanners", async () => (await Loaders.loadCategoryBanners()) as CategoryBanner[]);
+export const fetchCategoryBanners = createAsyncThunk(
+  "categoryBanners/fetchCategoryBanners",
+  async () => {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    return initialState.banners;
+  }
+);
 
 const categoryBannersSlice = createSlice({
   name: "categoryBanners",

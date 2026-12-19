@@ -1,6 +1,5 @@
 // src/modules/users/storeAdmins/storeAdminsSlice.ts
 import { createSlice, PayloadAction, createAsyncThunk } from "@reduxjs/toolkit";
-import * as Loaders from "../../../api/loaders";
 
 export interface StoreAdmin {
   id: string;
@@ -116,9 +115,13 @@ const initialState: StoreAdminsState = {
 };
 
 // Async thunk for fetching store admins
-initialState.admins = [] as any; // filled from the API
-
-export const fetchStoreAdmins = createAsyncThunk("storeAdmins/fetchStoreAdmins", async () => (await Loaders.loadStoreAdmins()) as StoreAdmin[]);
+export const fetchStoreAdmins = createAsyncThunk(
+  "storeAdmins/fetchStoreAdmins",
+  async () => {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    return initialState.admins;
+  }
+);
 
 const storeAdminsSlice = createSlice({
   name: "storeAdmins",

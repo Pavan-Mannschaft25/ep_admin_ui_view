@@ -1,6 +1,5 @@
 // src/modules/users/franchiseOwners/franchiseOwnersSlice.ts
 import { createSlice, PayloadAction, createAsyncThunk } from "@reduxjs/toolkit";
-import * as Loaders from "../../../api/loaders";
 
 export interface FranchiseOwner {
   id: string;
@@ -96,9 +95,13 @@ const initialState: FranchiseOwnersState = {
 };
 
 // Async thunk for fetching franchise owners
-initialState.owners = [] as any; // filled from the API
-
-export const fetchFranchiseOwners = createAsyncThunk("franchiseOwners/fetchFranchiseOwners", async () => (await Loaders.loadFranchiseOwners()) as FranchiseOwner[]);
+export const fetchFranchiseOwners = createAsyncThunk(
+  "franchiseOwners/fetchFranchiseOwners",
+  async () => {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    return initialState.owners;
+  }
+);
 
 const franchiseOwnersSlice = createSlice({
   name: "franchiseOwners",
